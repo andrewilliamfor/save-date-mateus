@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Save the Date - Super Mateus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --mario-red: #E70012;
+            --mario-yellow: #FBD000;
+            --mario-green: #43B02A;
+            --sky-blue: #5C94FC;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Ecrã de Início */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .start-btn {
+            background: var(--mario-red);
+            padding: 18px 35px;
+            border: 4px solid white;
+            border-radius: 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #8B0000;
+            transition: all 0.1s;
+            margin-top: 30px;
+        }
+
+        /* FOGOS DE ARTIFÍCIO EM CSS */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .firework-1 { animation: explode 2s infinite 0.5s; top: 20%; left: 20%; }
+        .firework-2 { animation: explode 2s infinite 1.2s; top: 15%; left: 70%; }
+        .firework-3 { animation: explode 2s infinite 0.8s; top: 40%; left: 80%; }
+        .firework-4 { animation: explode 2s infinite 1.5s; top: 35%; left: 10%; }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 white; }
+            50% { 
+                box-shadow: 
+                    0 -40px var(--mario-red), 0 40px var(--mario-yellow), 
+                    -40px 0 var(--mario-green), 40px 0 white,
+                    -30px -30px var(--mario-yellow), 30px 30px var(--mario-red),
+                    -30px 30px var(--mario-green), 30px -30px white;
+                opacity: 1;
+            }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Mário em Pixel Art (CSS) */
+        .mario-pixel-css {
+            width: 8px;
+            height: 8px;
+            background: transparent;
+            box-shadow: 
+                24px 0 #f00, 32px 0 #f00, 40px 0 #f00, 48px 0 #f00, 56px 0 #f00,
+                16px 8px #f00, 24px 8px #f00, 32px 8px #f00, 40px 8px #f00, 48px 8px #f00, 56px 8px #f00, 64px 8px #f00, 72px 8px #f00,
+                16px 16px #852, 24px 16px #852, 32px 16px #852, 40px 16px #fca, 48px 16px #fca, 56px 16px #000, 64px 16px #fca,
+                8px 24px #852, 16px 24px #fca, 24px 24px #852, 32px 24px #fca, 40px 24px #fca, 48px 24px #fca, 56px 24px #000, 64px 24px #fca, 72px 24px #fca, 80px 24px #fca,
+                8px 32px #852, 16px 32px #fca, 24px 32px #852, 32px 32px #852, 40px 32px #fca, 48px 32px #fca, 56px 32px #fca, 64px 32px #000, 72px 32px #fca, 80px 32px #fca,
+                8px 40px #852, 16px 40px #852, 24px 40px #fca, 32px 40px #fca, 40px 40px #fca, 48px 40px #fca, 56px 40px #000, 64px 40px #000, 72px 40px #000, 80px 40px #000,
+                24px 48px #fca, 32px 48px #fca, 40px 48px #fca, 48px 48px #fca, 56px 48px #fca, 64px 48px #fca, 72px 48px #fca,
+                16px 56px #f00, 24px 56px #f00, 32px 56px #00f, 40px 56px #f00, 48px 56px #f00, 56px 56px #00f, 64px 56px #f00,
+                8px 64px #f00, 16px 64px #f00, 24px 64px #f00, 32px 64px #00f, 40px 64px #f00, 48px 64px #f00, 56px 64px #00f, 64px 64px #f00, 72px 64px #f00, 80px 64px #f00,
+                0px 72px #f00, 8px 72px #f00, 16px 72px #f00, 24px 72px #f00, 32px 72px #00f, 40px 72px #00f, 48px 72px #00f, 56px 72px #00f, 64px 72px #f00, 72px 72px #f00, 80px 72px #f00, 88px 72px #f00,
+                16px 80px #fca, 24px 80px #fca, 32px 80px #00f, 40px 80px #ff0, 48px 80px #00f, 56px 80px #00f, 64px 80px #ff0, 72px 80px #00f, 80px 80px #fca, 88px 80px #fca,
+                16px 88px #fca, 24px 88px #fca, 32px 88px #fca, 40px 88px #00f, 48px 88px #00f, 56px 88px #00f, 64px 88px #00f, 72px 88px #fca, 80px 88px #fca, 88px 88px #fca;
+        }
+
+        .q-box {
+            width: 44px;
+            height: 44px;
+            background-color: var(--mario-yellow);
+            border: 4px solid #000;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.3rem;
+            color: #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+            animation: qbox-bounce 0.8s infinite alternate;
+        }
+
+        @keyframes qbox-bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+
+        .save-the-date-card {
+            width: 100%;
+            max-width: 414px;
+            height: 100%;
+            background-color: var(--sky-blue);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 6px solid #fff;
+            box-sizing: border-box;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .title-countdown {
+            font-family: 'Luckiest Guy', cursive;
+            color: var(--mario-red);
+            font-size: 2.8rem;
+            text-shadow: 3px 3px 0px #fff, 5px 5px 0px #000;
+            margin-top: 15px;
+            z-index: 10;
+        }
+
+        .days-counter {
+            background: rgba(0,0,0,0.85);
+            border: 4px solid var(--mario-yellow);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 10px 0;
+            z-index: 10;
+            position: relative;
+        }
+
+        .number {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 4.5rem;
+            color: var(--mario-yellow);
+            line-height: 1;
+        }
+
+        .btn-interativo {
+            display: block;
+            background: var(--mario-green);
+            color: #fff;
+            font-family: 'Luckiest Guy', cursive;
+            padding: 14px;
+            margin: 8px 25px;
+            border: 3px solid #000;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 0px #000;
+            z-index: 20;
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: repeating-linear-gradient(90deg, #885018, #885018 20px, #603813 20px, #603813 40px);
+            border-top: 4px solid #000;
+            z-index: 5;
+        }
+
+        .scene {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .mario-jump-anim {
+            animation: mario-jump 0.8s infinite alternate ease-in-out;
+        }
+
+        @keyframes mario-jump {
+            from { transform: translateY(0) scale(0.4); }
+            to { transform: translateY(-40px) scale(0.4); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay de Início -->
+    <div id="overlay">
+        <div style="margin-bottom: 20px;">
+             <div class="q-box">?</div>
+        </div>
+        <h2 style="font-family: 'Press Start 2P'; font-size: 0.8rem; line-height: 1.8; color: white;">
+            SUPER MATEUS<br>WORLD
+        </h2>
+        <button class="start-btn" onclick="initApp()">START</button>
+    </div>
+
+    <!-- Áudio Fanfarra de Vitória -->
+    <audio id="mario-audio">
+        <source src="https://themushroomkingdom.net/sounds/wav/smb/smb_stage_clear.wav" type="audio/wav">
+    </audio>
+
+    <div class="save-the-date-card">
+        <!-- Fogos de Artifício ao Fundo -->
+        <div class="firework firework-1"></div>
+        <div class="firework firework-2"></div>
+        <div class="firework firework-3"></div>
+        <div class="firework firework-4"></div>
+
+        <h1 class="title-countdown">É ESTA<br>SEMANA!</h1>
+
+        <div style="font-family: 'Press Start 2P', cursive; font-size: 0.55rem; color: #fff; text-shadow: 2px 2px #000; margin: 15px 0; z-index: 10;">
+            O NÍVEL 2 VAI COMEÇAR!<br>ESTÁ PREPARADO?
+        </div>
+
+        <div class="days-counter">
+            <div id="countdown-num" class="number">00</div>
+            <div style="font-family: 'Press Start 2P', cursive; font-size: 0.6rem; color: #fff;">DIAS RESTANTES</div>
+        </div>
+
+        <!-- Cena do Mário e Caixa -->
+        <div class="scene">
+            <div class="q-box">?</div>
+            <div class="mario-jump-anim">
+                <div class="mario-pixel-css"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: auto; padding-bottom: 50px; z-index: 20;">
+            <a href="https://maps.app.goo.gl/EtzP2KJbTKkQHpgi9" target="_blank" class="btn-interativo" style="background: var(--mario-red);">
+                📍 ONDE SERÁ A FASE
+            </a>
+            <a href="https://wa.me/5585988777649?text=Confirmado!+Estaremos+no+aniversário+do+Mateus!" class="btn-interativo">
+                ✅ VOU PARTICIPAR
+            </a>
+        </div>
+
+        <div class="ground"></div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('mario-audio');
+        const overlay = document.getElementById('overlay');
+
+        function initApp() {
+            audio.play().catch(e => console.log(e));
+            overlay.style.display = 'none';
+        }
+
+        const eventDate = new Date("Feb 07, 2026 18:30:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("countdown-num").innerHTML = (days < 0 ? 0 : days).toString().padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
+
